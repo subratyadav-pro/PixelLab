@@ -103,6 +103,8 @@ class ValidationHelper:
     def get_image_info(self) -> dict:
         if self.read_image is None:
             raise ValueError("Try to load the image using load_image function ")
+        # Split the image in bgr format
+        
         
         d = self.read_image.ndim
         if d == 3:
@@ -114,7 +116,6 @@ class ValidationHelper:
             total_element = h*w
         else:
             raise ValueError("Undefined image dimension")
-            
         data_type = self.read_image.dtype
         total_pixel = h*w
         # memory_consumption = h*w*c*(itemsize or sizeof in c++)
@@ -126,6 +127,7 @@ class ValidationHelper:
         mean_intens = self.read_image.mean()
         shape = self.read_image.shape
         info = {
+            "bgr" : (b, g, r), 
             "width" : w,
             "height" : h,
             "channel" : c,
